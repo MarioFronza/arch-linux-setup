@@ -36,7 +36,7 @@ if ! command -v yay &>/dev/null; then
   echo "==> Bootstrapping yay"
   tmpdir=$(mktemp -d)
   git clone https://aur.archlinux.org/yay.git "$tmpdir/yay"
-  (cd "$tmpdir/yay" && makepkg -si --noconfirm)
+  (cd "$tmpdir/yay" && makepkg -sri --noconfirm)
   rm -rf "$tmpdir"
 fi
 
@@ -46,7 +46,7 @@ mapfile -t aur_pkgs < <(pkgs aur.txt)
 # site-packages (e.g. python-installer). mise's activate hook prepends its
 # own tool bin dirs ahead of /usr/bin, which silently breaks those builds.
 # Same guard is needed for any hand-run `yay -S` outside this script.
-PATH="/usr/bin:$PATH" yay -S --needed --noconfirm "${aur_pkgs[@]}"
+PATH="/usr/bin:$PATH" yay -S --needed --noconfirm --removemake "${aur_pkgs[@]}"
 
 # iwd, systemd-networkd, systemd-resolved, bluetooth and tailscaled are
 # installed here but deliberately left stopped: enabling them takes the
