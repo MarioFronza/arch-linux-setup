@@ -51,7 +51,7 @@ directory. They are numbered in dependency order, in steps of 5.
 | `30-git` | seeds `~/.config/git/identity` with the name and email asked at the start |
 | `35-pipx` | installs frida-tools from PyPI |
 | `40-mise` | installs language/tool versions |
-| `45-boot` | Plymouth password screen, silent boot, autologin on tty1 when the disk is encrypted (the disk password is then the only prompt) |
+| `45-boot` | Plymouth password screen, silent boot, autologin on tty1 when the disk is encrypted (the disk password is then the only prompt), a snapper snapshot on every pacman transaction, listed in the Limine menu |
 | `50-default-apps` | Firefox as default browser, Alacritty as default terminal |
 | `55-power-profile` | performance power profile on machines without a battery |
 | `60-docker` | starts docker on boot and lets your user run it without sudo |

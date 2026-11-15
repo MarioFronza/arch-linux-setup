@@ -16,6 +16,7 @@ stow
 #     systemd-boot if that is what the installer set up) ---
 limine
 snapper
+snap-pac
 plymouth
 btrfs-progs
 zram-generator

@@ -36,6 +36,17 @@ else
   echo "==> Skipping autologin (root is not encrypted)"
 fi
 
+if [[ $(findmnt -no FSTYPE /) == btrfs ]]; then
+  echo "==> Snapshotting root on every pacman transaction"
+  [[ -f /etc/snapper/configs/root ]] || sudo snapper -c root create-config /
+  sudo snapper -c root set-config TIMELINE_CREATE=no
+  overlay_hook=btrfs-overlayfs
+  grep -q '^HOOKS=(base systemd' /etc/mkinitcpio.conf && overlay_hook=sd-btrfs-overlayfs
+  grep -qw "$overlay_hook" /etc/mkinitcpio.conf ||
+    sudo sed -i -E "s/^(HOOKS=\(.*\bfilesystems\b)/\1 $overlay_hook/" /etc/mkinitcpio.conf
+  sudo systemctl enable --now limine-snapper-sync.service snapper-cleanup.timer
+fi
+
 for conf in /boot/EFI/BOOT/limine.conf /boot/EFI/limine/limine.conf; do
   if sudo test -f "$conf" && sudo test -f /boot/limine.conf; then
     echo "==> Moving the conflicting $conf aside"

@@ -29,6 +29,7 @@ how to install them.
 | --- | --- |
 | `limine` | An advanced, portable, multiprotocol bootloader |
 | `snapper` | A tool for managing BTRFS and LVM snapshots |
+| `snap-pac` | Pacman hooks that use snapper to create pre/post btrfs snapshots like openSUSE's YaST |
 | `plymouth` | Graphical boot splash screen |
 | `btrfs-progs` | Btrfs filesystem utilities |
 | `zram-generator` | Systemd unit generator for zram devices |
