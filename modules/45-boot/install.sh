@@ -67,5 +67,12 @@ if [[ $(cat /sys/firmware/efi/fw_platform_size 2>/dev/null) == 64 ]]; then
   sudo rm -f /boot/EFI/BOOT/BOOTIA32.EFI
 fi
 
+echo "==> Listing only Limine's own entries in the boot menu"
+grep -qs '^FIND_BOOTLOADERS=no' /etc/default/limine ||
+  echo 'FIND_BOOTLOADERS=no' | sudo tee -a /etc/default/limine >/dev/null
+if sudo grep -q '^/EFI fallback$' /boot/limine.conf; then
+  sudo limine-entry-tool --remove-entry "EFI fallback"
+fi
+
 echo "==> Rebuilding initramfs and boot entries"
 sudo limine-update
