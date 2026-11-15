@@ -15,19 +15,19 @@ sudo sed -i 's/^#\?ParallelDownloads.*/ParallelDownloads = 10/' /etc/pacman.conf
 echo "==> Updating package databases"
 sudo pacman -Sy
 
-echo "==> Installing official repo packages"
-mapfile -t official_pkgs < <(pkgs pacman.txt)
-sudo pacman -S --needed --noconfirm "${official_pkgs[@]}"
-
 echo "==> Detecting GPU"
 declare -A gpu_files=([Intel]=gpu-intel.txt [AMD]=gpu-amd.txt)
 for vendor in "${!gpu_files[@]}"; do
-  if lspci | grep -qiE "(VGA|3D|Display).*${vendor}"; then
+  if grep -qiE "(VGA|3D|Display).*${vendor}" <(lspci); then
     echo "==> Installing $vendor GPU driver"
     mapfile -t gpu_pkgs < <(pkgs "${gpu_files[$vendor]}")
     sudo pacman -S --needed --noconfirm "${gpu_pkgs[@]}"
   fi
 done
+
+echo "==> Installing official repo packages"
+mapfile -t official_pkgs < <(pkgs pacman.txt)
+sudo pacman -S --needed --noconfirm "${official_pkgs[@]}"
 
 echo "==> Configuring makepkg for AUR builds"
 sudo cp aur-builds.conf /etc/makepkg.conf.d/
