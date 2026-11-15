@@ -36,5 +36,12 @@ else
   echo "==> Skipping autologin (root is not encrypted)"
 fi
 
+for conf in /boot/EFI/BOOT/limine.conf /boot/EFI/limine/limine.conf; do
+  if sudo test -f "$conf" && sudo test -f /boot/limine.conf; then
+    echo "==> Moving the conflicting $conf aside"
+    sudo mv "$conf" "$conf.bak"
+  fi
+done
+
 echo "==> Rebuilding initramfs and boot entries"
 sudo limine-update
