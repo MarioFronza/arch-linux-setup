@@ -248,6 +248,8 @@ how to install them.
 | Package | Description |
 | --- | --- |
 | `virtualbox` | Powerful x86 virtualization for enterprise as well as home use |
+| `virtualbox-host-dkms` | VirtualBox Host kernel modules sources |
+| `linux-headers` | Headers and scripts for building modules for the Linux kernel |
 | `qemu-user-static-binfmt` | Binary format rules for QEMU static user mode emulation |
 | `steam` | Valve's digital software delivery system |
 

@@ -196,6 +196,8 @@ qbittorrent
 
 # --- Virtualization / gaming ---
 virtualbox
+virtualbox-host-dkms
+linux-headers
 qemu-user-static-binfmt
 steam
 
