@@ -46,7 +46,7 @@ done
 if [[ $(findmnt -no FSTYPE /) == btrfs ]]; then
   echo "==> Snapshotting root on every pacman transaction"
   [[ -f /etc/snapper/configs/root ]] || sudo snapper -c root create-config /
-  sudo snapper -c root set-config TIMELINE_CREATE=no
+  sudo snapper -c root set-config TIMELINE_CREATE=no NUMBER_LIMIT=10
   overlay_hook=btrfs-overlayfs
   grep -q '^HOOKS=(base systemd' /etc/mkinitcpio.conf && overlay_hook=sd-btrfs-overlayfs
   grep -qw "$overlay_hook" /etc/mkinitcpio.conf ||
