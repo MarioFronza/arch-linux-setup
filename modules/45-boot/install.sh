@@ -36,6 +36,13 @@ else
   echo "==> Skipping autologin (root is not encrypted)"
 fi
 
+echo "==> Passing TRIM through the encrypted root"
+for cmdline in /etc/default/limine /etc/kernel/cmdline; do
+  [[ -f $cmdline ]] || continue
+  grep -q allow-discards "$cmdline" ||
+    sudo sed -i -E 's/(cryptdevice=[^ "]+)/\1:allow-discards/' "$cmdline"
+done
+
 if [[ $(findmnt -no FSTYPE /) == btrfs ]]; then
   echo "==> Snapshotting root on every pacman transaction"
   [[ -f /etc/snapper/configs/root ]] || sudo snapper -c root create-config /
