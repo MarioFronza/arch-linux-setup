@@ -56,10 +56,16 @@ fi
 
 for conf in /boot/EFI/BOOT/limine.conf /boot/EFI/limine/limine.conf; do
   if sudo test -f "$conf" && sudo test -f /boot/limine.conf; then
-    echo "==> Moving the conflicting $conf aside"
-    sudo mv "$conf" "$conf.bak"
+    echo "==> Removing the conflicting $conf"
+    sudo rm "$conf"
   fi
 done
+
+echo "==> Removing archinstall's UKI setup (limine-mkinitcpio-hook builds the boot files)"
+sudo sh -c 'rm -f /etc/mkinitcpio.d/*.preset /boot/vmlinuz-* /boot/initramfs-*.img /boot/EFI/Linux/arch-*.efi'
+if [[ $(cat /sys/firmware/efi/fw_platform_size 2>/dev/null) == 64 ]]; then
+  sudo rm -f /boot/EFI/BOOT/BOOTIA32.EFI
+fi
 
 echo "==> Rebuilding initramfs and boot entries"
 sudo limine-update
