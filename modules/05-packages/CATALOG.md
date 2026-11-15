@@ -46,7 +46,6 @@ how to install them.
 | `gvfs-mtp` | Virtual filesystem implementation for GIO - MTP backend (Android, media player) |
 | `gvfs-nfs` | Virtual filesystem implementation for GIO - NFS backend |
 | `gvfs-smb` | Virtual filesystem implementation for GIO - SMB/CIFS backend (Windows file sharing) |
-| `udiskie` | Removable disk automounter using udisks |
 
 ### Networking (iwd for wifi, no NetworkManager)
 
@@ -110,12 +109,10 @@ how to install them.
 | `xdg-desktop-portal-gtk` | A backend implementation for xdg-desktop-portal using GTK |
 | `xdg-desktop-portal-wlr` | xdg-desktop-portal backend for wlroots |
 | `polkit` | Application development toolkit for controlling system-wide privileges |
-| `polkit-gnome` | Legacy polkit authentication agent for GNOME |
 | `mako` | Lightweight notification daemon for Wayland |
 | `swayosd` | GTK based on-screen display for volume, brightness, and lock keys |
 | `fuzzel` | Application launcher for wlroots based Wayland compositors |
 | `xdg-terminal-exec` | Proposed standard to launching desktop apps with Terminal=true |
-| `cliphist` | wayland clipboard manager |
 | `wl-clipboard` | Command-line copy/paste utilities for Wayland |
 | `wtype` | xdotool type for wayland |
 | `playerctl` | mpris media player controller and lib for spotify, vlc, audacious, bmp, xmms2, and others. |

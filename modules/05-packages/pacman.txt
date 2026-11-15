@@ -30,7 +30,6 @@ gnome-disk-utility
 gvfs-mtp
 gvfs-nfs
 gvfs-smb
-udiskie
 
 # --- Networking (iwd for wifi, systemd-networkd for wired/DHCP — no
 #     NetworkManager) ---
@@ -83,12 +82,10 @@ satty
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 polkit
-polkit-gnome
 mako
 swayosd
 fuzzel
 xdg-terminal-exec
-cliphist
 wl-clipboard
 wtype
 playerctl
