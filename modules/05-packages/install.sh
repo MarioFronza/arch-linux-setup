@@ -42,7 +42,7 @@ fi
 
 echo "==> Installing AUR packages"
 mapfile -t aur_pkgs < <(pkgs aur.txt)
-PATH="/usr/bin:$PATH" yay -S --needed --noconfirm --removemake "${aur_pkgs[@]}"
+yay -S --needed --noconfirm --removemake "${aur_pkgs[@]}"
 
 # iwd, systemd-networkd, systemd-resolved, bluetooth and tailscaled are
 # installed here but deliberately left stopped: enabling them takes the
