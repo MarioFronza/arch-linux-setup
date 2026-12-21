@@ -10,6 +10,7 @@ rtk-bin
 1password-cli
 spotify
 nordvpn-bin
+heroic-games-launcher-bin
 
 # --- Bootloader (Limine + Snapper integration) ---
 limine-mkinitcpio-hook
