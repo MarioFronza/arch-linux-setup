@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=Tokyo Night
-Description=Plain Tokyo Night background with the disk password field.
+Description=Arch logo on a Tokyo Night background with the disk password field and a circular spinner.
 ModuleName=script
 
 [script]
