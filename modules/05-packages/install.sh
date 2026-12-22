@@ -13,7 +13,7 @@ echo "==> Raising pacman parallel downloads"
 sudo sed -i 's/^#\?ParallelDownloads.*/ParallelDownloads = 10/' /etc/pacman.conf
 
 echo "==> Updating package databases"
-sudo pacman -Sy
+sudo pacman -Syu --noconfirm
 
 echo "==> Detecting GPU"
 declare -A gpu_files=([Intel]=gpu-intel.txt [AMD]=gpu-amd.txt)
