@@ -28,4 +28,4 @@ echo "==> arch-linux-setup install done. Finish the manual steps in \"After inst
 echo "    ~/.local/share/arch-linux-setup/README.md"
 echo
 
-gum confirm "Reboot to apply all settings?" && sudo reboot
+gum confirm "Reboot to apply all settings?" </dev/tty && sudo reboot
