@@ -36,6 +36,7 @@ gvfs-smb
 #     NetworkManager) ---
 iwd
 impala
+openssh
 avahi
 nss-mdns
 inetutils
@@ -148,6 +149,7 @@ libyaml
 mariadb-libs
 postgresql-libs
 mise
+valkey
 
 # ruby/rust aren't listed here — mise manages them (see ../mise/).
 
@@ -203,6 +205,8 @@ steam
 bolt
 fwupd
 android-tools
+libinput-tools
+acpica
 
 # --- Security / reverse engineering (dual-use, personal research tooling) ---
 ghidra
