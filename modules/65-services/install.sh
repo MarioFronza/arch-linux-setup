@@ -9,3 +9,7 @@ sudo ufw default allow outgoing
 sudo ufw allow ssh
 sudo ufw --force enable
 sudo systemctl enable ufw.service
+
+echo "==> Routing docker published ports through the firewall"
+sudo ufw-docker install
+sudo systemctl restart ufw
