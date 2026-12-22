@@ -1,8 +1,9 @@
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 # Both rules only make sense on a machine that sleeps on lid close and runs
-# on battery. 9/10/14 are the DMI chassis types for laptop/notebook/sub-notebook.
-if [[ "$(cat /sys/class/dmi/id/chassis_type 2>/dev/null)" =~ ^(9|10|14)$ ]]; then
+# on battery. 9/10/14/31/32 are the DMI chassis types for laptop, notebook,
+# sub-notebook, convertible and detachable.
+if [[ "$(cat /sys/class/dmi/id/chassis_type 2>/dev/null)" =~ ^(9|10|14|31|32)$ ]]; then
   echo "==> Installing udev rules (laptop chassis detected)"
   sudo cp 90-usb-wakeup.rules 99-battery-charge-threshold.rules /etc/udev/rules.d/
   sudo udevadm control --reload
