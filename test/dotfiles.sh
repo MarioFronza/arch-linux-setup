@@ -21,7 +21,7 @@ if [[ "$target" != "$HOME/dotfiles/"* ]]; then
   exit 1
 fi
 
-PACKAGES=(alacritty btop claude fuzzel git github gtk mako mise nvim sway swaylock swayosd tmux waybar zsh)
+mapfile -t PACKAGES < <(git -C "$HOME/dotfiles" ls-files | grep / | cut -d/ -f1 | sort -u | grep -vx test)
 failures=0
 
 for pkg in "${PACKAGES[@]}"; do
