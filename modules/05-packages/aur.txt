@@ -30,7 +30,3 @@ android-sdk-build-tools-36
 # --- Security / reverse engineering ---
 burpsuite
 dex2jar
-# python-frida-bin: prebuilt PyPI wheel, not python-frida — the source
-# build compiles V8 from scratch (single-threaded, 30-90+ min, prone to
-# failing on 15GB RAM). Provides python-frida.
-python-frida-bin
