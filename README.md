@@ -14,8 +14,9 @@ media through a working, SSH-reachable base system, then the command above.
 ## Screenshots
 
 ![Empty desktop with Waybar](screenshots/desktop.webp)
-*Sway with Waybar on top: workspaces, clock, volume, Wi-Fi, power profile,
-CPU, memory and battery.*
+*Sway with Waybar on top: the menu button, workspaces, clock, volume,
+Bluetooth, Wi-Fi, power profile, CPU, memory, battery and the power button.
+Each one opens its menu or TUI on click.*
 
 ![tmux with Neovim and fastfetch](screenshots/terminal.webp)
 *Alacritty running tmux, Neovim (LazyVim) on the left and a zsh shell with
@@ -27,10 +28,10 @@ the Starship prompt on the right.*
 ![fuzzel launcher](screenshots/launcher.webp)
 *fuzzel, the app launcher, on `Super+Space`.*
 
-![Power menu](screenshots/power-menu.webp)
-*The power menu on `Super+Escape`, a gum list in a terminal. The screenshot
-(`Super+Shift+t`) and power profile (`Super+Shift+p`) menus work the same
-way.*
+![System menu](screenshots/power-menu.webp)
+*The system menu on `Super+/`, in fuzzel: Apps, Capture, Setup, Style and
+System, each a submenu. `Super+Escape` opens System directly, and the Wi-Fi,
+Bluetooth and Audio TUIs open in a floating terminal.*
 
 ## How it works
 
