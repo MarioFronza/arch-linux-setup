@@ -12,9 +12,9 @@ while true; do sudo -n true; sleep 50; done 2>/dev/null &
 sudo_keepalive=$!
 trap 'kill "$sudo_keepalive" 2>/dev/null' EXIT
 
-if [[ ! -f ~/.config/git/identity && -z "${GIT_NAME:-}${GIT_EMAIL:-}" ]]; then
-  read -rp "Git name: " GIT_NAME </dev/tty
-  read -rp "Git email: " GIT_EMAIL </dev/tty
+if [[ ! -f ~/.config/git/identity ]]; then
+  [[ -n "${GIT_NAME:-}" ]] || read -rp "Git name: " GIT_NAME </dev/tty
+  [[ -n "${GIT_EMAIL:-}" ]] || read -rp "Git email: " GIT_EMAIL </dev/tty
 fi
 
 # Every module is self-contained: modules/NN-name/install.sh plus the files
