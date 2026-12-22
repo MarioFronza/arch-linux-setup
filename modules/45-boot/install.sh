@@ -63,9 +63,6 @@ done
 
 echo "==> Removing archinstall's UKI setup (limine-mkinitcpio-hook builds the boot files)"
 sudo sh -c 'rm -f /etc/mkinitcpio.d/*.preset /boot/vmlinuz-* /boot/initramfs-*.img /boot/EFI/Linux/arch-*.efi'
-if [[ $(cat /sys/firmware/efi/fw_platform_size 2>/dev/null) == 64 ]]; then
-  sudo rm -f /boot/EFI/BOOT/BOOTIA32.EFI
-fi
 
 echo "==> Listing only Limine's own entries in the boot menu"
 grep -qs '^FIND_BOOTLOADERS=no' /etc/default/limine ||
