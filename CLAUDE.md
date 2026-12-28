@@ -21,7 +21,7 @@ curl .../boot.sh | bash
   install.sh  run modules/*/install.sh in order
     packages  pacman + AUR + GPU (lspci) + multilib + stow
     system    udev (laptop only), /etc files, chsh, plymouth + autologin
-    dotfiles  clone dotfiles to ~/dotfiles, stow --no-folding the package set
+    dotfiles  clone dotfiles to ~/dotfiles, run its install.sh (stows the package set)
   point at README "After installing", offer reboot
 ```
 

@@ -46,7 +46,7 @@ directory. They are numbered in dependency order, in steps of 5.
 |---|---|
 | `05-packages` | pacman + AUR, GPU driver auto-detected via `lspci` |
 | `10-udev` | USB wake-on-connect, battery charge thresholds |
-| `15-dotfiles` | clones [dotfiles](https://github.com/MarioFronza/dotfiles) to `~/dotfiles` and stows every package into `$HOME` |
+| `15-dotfiles` | clones [dotfiles](https://github.com/MarioFronza/dotfiles) to `~/dotfiles` and runs its `install.sh`, which stows the Linux package set into `$HOME` |
 | `20-zsh` | sets zsh as the login shell |
 | `25-tmux` | clones tpm |
 | `30-git` | seeds `~/.config/git/identity` with the name and email asked at the start |

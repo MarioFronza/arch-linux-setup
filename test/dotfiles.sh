@@ -21,7 +21,7 @@ if [[ "$target" != "$HOME/dotfiles/"* ]]; then
   exit 1
 fi
 
-mapfile -t PACKAGES < <(git -C "$HOME/dotfiles" ls-files | grep / | cut -d/ -f1 | sort -u | grep -vx test)
+mapfile -t PACKAGES < <("$HOME/dotfiles/install.sh" --list)
 failures=0
 
 for pkg in "${PACKAGES[@]}"; do
